@@ -26,6 +26,8 @@ enum Command {
         in_parens: Option<bool>,
         #[arg(long, short = 'S')]
         in_structure: Option<bool>,
+        #[arg(long, short = 'F')]
+        filter: Option<PathBuf>,
     },
     /// Find a path from one article to another.
     Path {
@@ -61,7 +63,8 @@ fn main() -> io::Result<()> {
             to,
             in_parens,
             in_structure,
-        } => commands::reexport::reexport(&args.datafile, &to, in_parens, in_structure),
+            filter,
+        } => commands::reexport::reexport(&args.datafile, &to, in_parens, in_structure, filter),
         Command::Path { from, to, flip } => {
             if flip {
                 commands::path::path(&args.datafile, &to, &from)

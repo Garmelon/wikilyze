@@ -49,15 +49,17 @@ impl<P, L> Default for AdjacencyList<P, L> {
 }
 
 impl<P, L> AdjacencyList<P, L> {
-    pub fn push_page(&mut self, data: P) {
+    pub fn push_page(&mut self, data: P) -> u32 {
         self.pages.push(Page {
             start: self.links.len() as u32,
             data,
         });
+        self.pages.len() as u32 - 1
     }
 
-    pub fn push_link(&mut self, to: u32, data: L) {
-        self.links.push(Link { to, data })
+    pub fn push_link(&mut self, to: u32, data: L) -> u32 {
+        self.links.push(Link { to, data });
+        self.links.len() as u32 - 1
     }
 
     pub fn page(&self, page_idx: u32) -> &Page<P> {
